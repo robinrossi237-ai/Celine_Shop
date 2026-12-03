@@ -1,0 +1,18 @@
+
+> @workspace/celine-shop@0.0.0 dev D:\Celine_Shop\artifacts\celine-shop
+> vite --config vite.config.ts --host 0.0.0.0
+
+
+  [32m[1mVITE[22m v7.3.6[39m  [2mready in [0m[1m756[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.16:[1m5173[22m/[39m
+[2m9:04:37 PM[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m9:04:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
+[2m9:04:37 PM[22m [36m[1m[vite][22m[39m server restarted.
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.1.16:[1m3000[22m/[39m
+D:\Celine_Shop\artifacts\celine-shop:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/celine-shop@0.0.0 dev: `vite --config vite.config.ts --host 0.0.0.0`
+Exit status 1
