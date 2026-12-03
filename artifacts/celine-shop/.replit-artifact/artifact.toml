@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Celine Shop Manager"
+version = "1.0.0"
+id = "artifacts/celine-shop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24014
+
+[services.development]
+run = "pnpm --filter @workspace/celine-shop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/celine-shop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/celine-shop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24014"
+BASE_PATH = "/"
