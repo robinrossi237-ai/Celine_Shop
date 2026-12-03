@@ -1,0 +1,1637 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Celine Shop Manager API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication
+  - name: dashboard
+    description: Dashboard statistics
+  - name: products
+    description: Product management
+  - name: variants
+    description: Product variant management
+  - name: sales
+    description: Sales management
+  - name: customers
+    description: Customer management
+  - name: suppliers
+    description: Supplier management
+  - name: reports
+    description: Reports and analytics
+  - name: categories
+    description: Category management
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ─── AUTH ────────────────────────────────────────────────────────────────────
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout current user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── DASHBOARD ───────────────────────────────────────────────────────────────
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/recent-sales:
+    get:
+      operationId: getRecentSales
+      tags: [dashboard]
+      summary: Get recent sales for dashboard
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Recent sales list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SaleSummary"
+
+  /dashboard/low-stock:
+    get:
+      operationId: getLowStockProducts
+      tags: [dashboard]
+      summary: Get products with low stock
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Low stock products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LowStockItem"
+
+  /dashboard/top-products:
+    get:
+      operationId: getTopProducts
+      tags: [dashboard]
+      summary: Get best selling products
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Top products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TopProduct"
+
+  /dashboard/sales-chart:
+    get:
+      operationId: getSalesChart
+      tags: [dashboard]
+      summary: Get sales data for chart (last 30 days)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Sales chart data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalesChartPoint"
+
+  # ─── PRODUCTS ────────────────────────────────────────────────────────────────
+  /products:
+    get:
+      operationId: getProducts
+      tags: [products]
+      summary: List all products with optional filters
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: collection
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 24
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/search:
+    get:
+      operationId: searchProducts
+      tags: [products]
+      summary: Instant search products (for POS and quick lookup)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductSearchResult"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by ID with variants and images
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    put:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update a product
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Product updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete a product
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /products/{id}/variants:
+    post:
+      operationId: addProductVariant
+      tags: [products]
+      summary: Add a variant (color+size combination) to a product
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VariantInput"
+      responses:
+        "201":
+          description: Variant added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Variant"
+
+  /products/{id}/images:
+    post:
+      operationId: addProductImage
+      tags: [products]
+      summary: Add an image URL to a product
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductImageInput"
+      responses:
+        "201":
+          description: Image added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductImage"
+
+  # ─── VARIANTS ────────────────────────────────────────────────────────────────
+  /variants/{id}:
+    put:
+      operationId: updateVariant
+      tags: [variants]
+      summary: Update a variant's quantity or details
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VariantUpdate"
+      responses:
+        "200":
+          description: Variant updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Variant"
+
+    delete:
+      operationId: deleteVariant
+      tags: [variants]
+      summary: Delete a variant
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── SALES ───────────────────────────────────────────────────────────────────
+  /sales:
+    get:
+      operationId: getSales
+      tags: [sales]
+      summary: List sales history
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Sales list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SaleList"
+
+    post:
+      operationId: createSale
+      tags: [sales]
+      summary: Record a new sale
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaleInput"
+      responses:
+        "201":
+          description: Sale recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sale"
+
+  /sales/{id}:
+    get:
+      operationId: getSale
+      tags: [sales]
+      summary: Get sale by ID with line items
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sale details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sale"
+
+    delete:
+      operationId: deleteSale
+      tags: [sales]
+      summary: Cancel/delete a sale (restores stock)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sale cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── CUSTOMERS ───────────────────────────────────────────────────────────────
+  /customers:
+    get:
+      operationId: getCustomers
+      tags: [customers]
+      summary: List customers
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Customer list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerList"
+
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create a customer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "201":
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      tags: [customers]
+      summary: Get customer with purchase history
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customer details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+    put:
+      operationId: updateCustomer
+      tags: [customers]
+      summary: Update a customer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerUpdate"
+      responses:
+        "200":
+          description: Customer updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+    delete:
+      operationId: deleteCustomer
+      tags: [customers]
+      summary: Delete a customer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── SUPPLIERS ───────────────────────────────────────────────────────────────
+  /suppliers:
+    get:
+      operationId: getSuppliers
+      tags: [suppliers]
+      summary: List suppliers
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Supplier list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Supplier"
+
+    post:
+      operationId: createSupplier
+      tags: [suppliers]
+      summary: Create a supplier
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupplierInput"
+      responses:
+        "201":
+          description: Supplier created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+
+  /suppliers/{id}:
+    get:
+      operationId: getSupplier
+      tags: [suppliers]
+      summary: Get a supplier
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Supplier details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+
+    put:
+      operationId: updateSupplier
+      tags: [suppliers]
+      summary: Update a supplier
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupplierUpdate"
+      responses:
+        "200":
+          description: Supplier updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Supplier"
+
+    delete:
+      operationId: deleteSupplier
+      tags: [suppliers]
+      summary: Delete a supplier
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── CATEGORIES ──────────────────────────────────────────────────────────────
+  /categories:
+    get:
+      operationId: getCategories
+      tags: [categories]
+      summary: List all categories
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a new category
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Category created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /categories/{id}:
+    delete:
+      operationId: deleteCategory
+      tags: [categories]
+      summary: Delete a category
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ─── REPORTS ─────────────────────────────────────────────────────────────────
+  /reports/sales:
+    get:
+      operationId: getSalesReport
+      tags: [reports]
+      summary: Sales report by date range
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [day, week, month, year]
+            default: month
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Sales report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalesReport"
+
+  /reports/products:
+    get:
+      operationId: getProductsReport
+      tags: [reports]
+      summary: Product performance report
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [week, month, year, all]
+            default: month
+      responses:
+        "200":
+          description: Products report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductsReport"
+
+  /reports/stock:
+    get:
+      operationId: getStockReport
+      tags: [reports]
+      summary: Current stock state report
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Stock report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockReport"
+
+# ─── COMPONENTS ──────────────────────────────────────────────────────────────
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    # ── Auth ──────────────────────────────────────────────────────────────────
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    User:
+      type: object
+      required: [id, email, name, role]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [owner, manager, employee]
+        createdAt:
+          type: string
+          format: date-time
+
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+
+    # ── Dashboard ─────────────────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      required:
+        - salesToday
+        - salesWeek
+        - salesMonth
+        - revenueToday
+        - revenueWeek
+        - revenueMonth
+        - profitMonth
+        - totalProducts
+        - stockValue
+        - lowStockCount
+        - totalCustomers
+      properties:
+        salesToday:
+          type: integer
+        salesWeek:
+          type: integer
+        salesMonth:
+          type: integer
+        revenueToday:
+          type: number
+        revenueWeek:
+          type: number
+        revenueMonth:
+          type: number
+        profitMonth:
+          type: number
+        totalProducts:
+          type: integer
+        stockValue:
+          type: number
+        lowStockCount:
+          type: integer
+        totalCustomers:
+          type: integer
+
+    SaleSummary:
+      type: object
+      required: [id, productName, variantLabel, quantity, total, soldAt]
+      properties:
+        id:
+          type: integer
+        productName:
+          type: string
+        variantLabel:
+          type: string
+        quantity:
+          type: integer
+        total:
+          type: number
+        soldAt:
+          type: string
+          format: date-time
+        customerName:
+          type: ["string", "null"]
+
+    LowStockItem:
+      type: object
+      required: [productId, productName, variantLabel, quantity]
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+        variantLabel:
+          type: string
+        quantity:
+          type: integer
+        imageUrl:
+          type: ["string", "null"]
+
+    TopProduct:
+      type: object
+      required: [productId, productName, totalSold, revenue]
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+        totalSold:
+          type: integer
+        revenue:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+
+    SalesChartPoint:
+      type: object
+      required: [date, revenue, count]
+      properties:
+        date:
+          type: string
+        revenue:
+          type: number
+        count:
+          type: integer
+
+    # ── Products ──────────────────────────────────────────────────────────────
+    Variant:
+      type: object
+      required: [id, productId, color, size, quantity]
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        color:
+          type: string
+        size:
+          type: string
+        quantity:
+          type: integer
+
+    ProductImage:
+      type: object
+      required: [id, productId, url, isPrimary]
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        url:
+          type: string
+        isPrimary:
+          type: boolean
+
+    Product:
+      type: object
+      required: [id, name, reference, category, salePrice, purchasePrice, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        reference:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+        material:
+          type: ["string", "null"]
+        collection:
+          type: ["string", "null"]
+        season:
+          type: ["string", "null"]
+        purchaseDate:
+          type: ["string", "null"]
+          format: date
+        arrivalDate:
+          type: ["string", "null"]
+          format: date
+        purchasePrice:
+          type: number
+        salePrice:
+          type: number
+        location:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        supplierId:
+          type: ["integer", "null"]
+        variants:
+          type: array
+          items:
+            $ref: "#/components/schemas/Variant"
+        images:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductImage"
+        totalStock:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    ProductInput:
+      type: object
+      required: [name, category, salePrice, purchasePrice]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        reference:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        material:
+          type: string
+        collection:
+          type: string
+        season:
+          type: string
+        purchaseDate:
+          type: string
+          format: date
+        arrivalDate:
+          type: string
+          format: date
+        purchasePrice:
+          type: number
+          minimum: 0
+        salePrice:
+          type: number
+          minimum: 0
+        location:
+          type: string
+        notes:
+          type: string
+        supplierId:
+          type: integer
+
+    ProductUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        reference:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        material:
+          type: string
+        collection:
+          type: string
+        season:
+          type: string
+        purchaseDate:
+          type: string
+          format: date
+        arrivalDate:
+          type: string
+          format: date
+        purchasePrice:
+          type: number
+        salePrice:
+          type: number
+        location:
+          type: string
+        notes:
+          type: string
+        supplierId:
+          type: integer
+
+    ProductList:
+      type: object
+      required: [products, total, page, limit]
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    ProductSearchResult:
+      type: object
+      required: [id, name, reference, category, salePrice, variants]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        reference:
+          type: string
+        category:
+          type: string
+        salePrice:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+        variants:
+          type: array
+          items:
+            $ref: "#/components/schemas/Variant"
+
+    VariantInput:
+      type: object
+      required: [color, size, quantity]
+      properties:
+        color:
+          type: string
+        size:
+          type: string
+        quantity:
+          type: integer
+          minimum: 0
+
+    VariantUpdate:
+      type: object
+      properties:
+        color:
+          type: string
+        size:
+          type: string
+        quantity:
+          type: integer
+          minimum: 0
+
+    ProductImageInput:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+        isPrimary:
+          type: boolean
+          default: false
+
+    # ── Sales ─────────────────────────────────────────────────────────────────
+    SaleItem:
+      type: object
+      required: [id, saleId, variantId, quantity, unitPrice, total]
+      properties:
+        id:
+          type: integer
+        saleId:
+          type: integer
+        variantId:
+          type: integer
+        productName:
+          type: string
+        variantLabel:
+          type: string
+        quantity:
+          type: integer
+        unitPrice:
+          type: number
+        discount:
+          type: number
+        total:
+          type: number
+
+    Sale:
+      type: object
+      required: [id, total, soldAt, items]
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: ["integer", "null"]
+        customerName:
+          type: ["string", "null"]
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SaleItem"
+        subtotal:
+          type: number
+        discount:
+          type: number
+        total:
+          type: number
+        notes:
+          type: ["string", "null"]
+        soldAt:
+          type: string
+          format: date-time
+
+    SaleItemInput:
+      type: object
+      required: [variantId, quantity, unitPrice]
+      properties:
+        variantId:
+          type: integer
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: number
+          minimum: 0
+        discount:
+          type: number
+          minimum: 0
+          default: 0
+
+    SaleInput:
+      type: object
+      required: [items]
+      properties:
+        customerId:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SaleItemInput"
+          minItems: 1
+        discount:
+          type: number
+          minimum: 0
+          default: 0
+        notes:
+          type: string
+
+    SaleList:
+      type: object
+      required: [sales, total, page, limit]
+      properties:
+        sales:
+          type: array
+          items:
+            $ref: "#/components/schemas/Sale"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    # ── Customers ─────────────────────────────────────────────────────────────
+    Customer:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: ["string", "null"]
+        whatsapp:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        totalPurchases:
+          type: integer
+        totalSpent:
+          type: number
+        recentSales:
+          type: array
+          items:
+            $ref: "#/components/schemas/SaleSummary"
+        createdAt:
+          type: string
+          format: date-time
+
+    CustomerInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        notes:
+          type: string
+
+    CustomerUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        notes:
+          type: string
+
+    CustomerList:
+      type: object
+      required: [customers, total, page, limit]
+      properties:
+        customers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Customer"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+
+    # ── Suppliers ─────────────────────────────────────────────────────────────
+    Supplier:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        country:
+          type: ["string", "null"]
+        city:
+          type: ["string", "null"]
+        purchaseDate:
+          type: ["string", "null"]
+          format: date
+        orderNumber:
+          type: ["string", "null"]
+        cost:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    SupplierInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        country:
+          type: string
+        city:
+          type: string
+        purchaseDate:
+          type: string
+          format: date
+        orderNumber:
+          type: string
+        cost:
+          type: number
+        notes:
+          type: string
+
+    SupplierUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        city:
+          type: string
+        purchaseDate:
+          type: string
+          format: date
+        orderNumber:
+          type: string
+        cost:
+          type: number
+        notes:
+          type: string
+
+    # ── Reports ───────────────────────────────────────────────────────────────
+    SalesReport:
+      type: object
+      required: [period, totalSales, totalRevenue, totalProfit, avgOrderValue, data]
+      properties:
+        period:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        totalSales:
+          type: integer
+        totalRevenue:
+          type: number
+        totalProfit:
+          type: number
+        avgOrderValue:
+          type: number
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/SalesChartPoint"
+
+    ProductPerformance:
+      type: object
+      required: [productId, productName, totalSold, revenue, profit]
+      properties:
+        productId:
+          type: integer
+        productName:
+          type: string
+        category:
+          type: string
+        totalSold:
+          type: integer
+        revenue:
+          type: number
+        profit:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+
+    ProductsReport:
+      type: object
+      required: [period, topSellers, worstSellers]
+      properties:
+        period:
+          type: string
+        topSellers:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductPerformance"
+        worstSellers:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductPerformance"
+
+    StockReportCategory:
+      type: object
+      required: [category, productCount, totalStock, stockValue]
+      properties:
+        category:
+          type: string
+        productCount:
+          type: integer
+        totalStock:
+          type: integer
+        stockValue:
+          type: number
+
+    StockReport:
+      type: object
+      required: [totalProducts, totalStock, totalValue, lowStockCount, outOfStockCount, byCategory]
+      properties:
+        totalProducts:
+          type: integer
+        totalStock:
+          type: integer
+        totalValue:
+          type: number
+        lowStockCount:
+          type: integer
+        outOfStockCount:
+          type: integer
+        byCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/StockReportCategory"
+
+    CategoryInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+
+    Category:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string

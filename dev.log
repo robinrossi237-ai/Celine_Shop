@@ -1,0 +1,173 @@
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm.
+
+> workspace@0.0.0 dev
+> node ./scripts/dev.mjs
+
+Starting Celine Shop...
+Site: http://localhost:3000
+API:  http://localhost:5000
+
+
+> @workspace/celine-shop@0.0.0 dev D:\Celine_Shop\artifacts\celine-shop
+> vite --config vite.config.ts --host 0.0.0.0
+
+
+> @workspace/api-server@0.0.0 dev D:\Celine_Shop\artifacts\api-server
+> cross-env NODE_ENV=development pnpm run build && pnpm run start
+
+
+  [32m[1mVITE[22m v7.3.6[39m  [2mready in [0m[1m1300[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://10.154.239.70:[1m3000[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+
+> @workspace/api-server@0.0.0 build D:\Celine_Shop\artifacts\api-server
+> node ./build.mjs
+
+
+  dist\index.mjs                   2.9mb
+  dist\pino-worker.mjs           153.4kb
+  dist\pino-file.mjs             142.1kb
+  dist\pino-pretty.mjs           114.4kb
+  dist\thread-stream-worker.mjs    7.3kb
+  ...and 5 more output files...
+
+Done in 1709ms
+
+> @workspace/api-server@0.0.0 start D:\Celine_Shop\artifacts\api-server
+> node --enable-source-maps --env-file=../../.env ./dist/index.mjs
+
+[13:06:37.424] [32mINFO[39m (27092): [36mServer listening[39m
+    [35mport[39m: 5000
+[13:06:38.001] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 1,
+      "method": "GET",
+      "url": "/api/auth/me"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 83
+[13:06:38.032] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 2,
+      "method": "GET",
+      "url": "/api/categories"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 7
+[13:06:47.936] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 3,
+      "method": "GET",
+      "url": "/api/categories"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 20
+[13:06:48.021] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 4,
+      "method": "GET",
+      "url": "/api/auth/me"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 96
+[13:06:49.755] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 5,
+      "method": "GET",
+      "url": "/api/products"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 16
+[13:06:50.074] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 6,
+      "method": "GET",
+      "url": "/api/uploads/1785425824854-gui7356mdzh.jpg"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 6
+[13:06:50.075] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 7,
+      "method": "GET",
+      "url": "/api/uploads/1785424677828-40ev7ihodcr.jpg"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 4
+[13:06:51.326] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 8,
+      "method": "GET",
+      "url": "/api/products/3"
+    }
+    [35mres[39m: {
+      "statusCode": 200
+    }
+    [35mresponseTime[39m: 9
+[13:06:51.648] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 10,
+      "method": "GET",
+      "url": "/api/uploads/1785425824863-skb2fj4rq0c.jpg"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 1
+[13:06:51.650] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 9,
+      "method": "GET",
+      "url": "/api/stock-movements"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 6
+[13:06:51.910] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 11,
+      "method": "GET",
+      "url": "/api/stock-movements"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 4
+[13:06:58.877] [32mINFO[39m (27092): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 12,
+      "method": "GET",
+      "url": "/api/products"
+    }
+    [35mres[39m: {
+      "statusCode": 304
+    }
+    [35mresponseTime[39m: 10
+[2m13:08:57[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m13:08:57[22m [36m[1m[vite][22m[39m server restarted.
+D:\Celine_Shop\artifacts\celine-shop:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/celine-shop@0.0.0 dev: `vite --config vite.config.ts --host 0.0.0.0`
+Exit status 1
+web exited with code 1
+ ELIFECYCLE  Command failed with exit code 1.
+D:\Celine_Shop\artifacts\api-server:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/api-server@0.0.0 dev: `cross-env NODE_ENV=development pnpm run build && pnpm run start`
+Exit status 1

@@ -1,0 +1,95 @@
+
+> workspace@0.0.0 dev D:\PROJECTS\Celine_Shop
+> node ./scripts/dev.mjs
+
+Starting Celine Shop...
+Site: http://localhost:3000
+API:  http://localhost:5000
+
+[api] [19:52:47.211] [32mINFO[39m (25364): [36mServer listening[39m
+[api] [19:52:47.316] [32mINFO[39m (25364): [36mrequest completed[39m
+[web] [2m7:52:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+[web] [32m[1mVITE[22m v7.3.6[39m  [2mready in [0m[1m6445[22m[2m[0m ms[22m
+[api] [20:03:17.549] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.643] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.662] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.773] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.845] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.909] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.955] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:20.977] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.000] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.098] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.101] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.105] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.107] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.111] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:21.803] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:03:23.815] [32mINFO[39m (25364): [36mrequest completed[39m
+[web] [2m8:05:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/layout.tsx, /src/index.css[22m
+[api] [20:05:38.036] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.037] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.052] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.127] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.138] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.146] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.150] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.161] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.162] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.163] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.163] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:05:38.169] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.159] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.176] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.205] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.233] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.248] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.255] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:37.257] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:39.213] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:53.062] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:56.684] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.801] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.834] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.838] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.839] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.840] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.845] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.852] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.876] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.881] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.882] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.890] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.893] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.906] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.912] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.915] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.918] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.935] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.937] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.938] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.941] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.949] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.952] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.970] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.975] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:57.977] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.018] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.064] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.065] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.099] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.126] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.159] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.168] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.178] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.184] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.193] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.226] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.235] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.265] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.270] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.271] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:10:58.271] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:25:29.279] [32mINFO[39m (25364): [36mrequest completed[39m
+[api] [20:25:29.330] [32mINFO[39m (25364): [36mrequest completed[39m
+ ELIFECYCLE  Command failed with exit code 4294967295.
